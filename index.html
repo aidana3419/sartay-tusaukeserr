@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Сартай 1 Жас — Тұсаукесер Тойға Шақыру</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        skyLight: '#f0f7ff',
+                        babyBlue: '#cbe3ff',
+                        softBlue: '#e2f0fe',
+                        accentBlue: '#3b79ba',
+                        deepSky: '#255b93',
+                        champagne: '#e8cb7e',
+                        goldSubtle: '#cbb063',
+                        ivory: '#fcfbf7'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        script: ['"Pinyon Script"', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #eaf3fd;
+            color: #2c3e50;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 12px 35px 0 rgba(75, 120, 170, 0.08);
+        }
+
+        .glass-card-gold {
+            background: rgba(253, 252, 248, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(232, 203, 126, 0.4);
+            box-shadow: 0 12px 30px rgba(203, 176, 99, 0.08);
+        }
+
+        @keyframes floatAirplane {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(-1.5deg); }
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(0px); }
+            50% { transform: translateX(-25px); }
+            100% { transform: translateX(0px); }
+        }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-20px) scale(1.2); opacity: 0.8; }
+        }
+
+        @keyframes flyAcrossCover {
+            0% { transform: translate(-120%, 20px) scale(0.8) rotate(3deg); }
+            50% { transform: translate(40vw, -10px) scale(1) rotate(-2deg); }
+            100% { transform: translate(110vw, -30px) scale(0.9) rotate(2deg); }
+        }
+
+        @keyframes transitionTakeoff {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: translate(40vw, -30vh) scale(1.8) rotate(-15deg); opacity: 0.9; }
+            100% { transform: translate(100vw, -80vh) scale(2.5) rotate(-25deg); opacity: 0; }
+        }
+
+        .animate-airplane-float {
+            animation: floatAirplane 4.5s ease-in-out infinite;
+        }
+
+        .animate-cloud-slow {
+            animation: floatCloud 16s ease-in-out infinite;
+        }
+
+        .animate-cover-fly {
+            animation: flyAcrossCover 18s linear infinite;
+        }
+
+        .animate-particle {
+            animation: floatParticle 3.5s ease-in-out infinite;
+        }
+
+        #page-cover {
+            transition: opacity 0.9s ease-in-out, transform 0.9s ease-in-out;
+        }
+
+        #page-main {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease-in-out 0.3s;
+        }
+
+        body.unlocked #page-cover {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.05);
+        }
+
+        body.unlocked #page-main {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .kazakh-ornament-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 C34 15 45 26 60 30 C45 34 34 45 30 60 C26 45 15 34 0 30 C15 26 26 15 30 0 Z' fill='%203b79ba' fill-opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        .wave-bar {
+            width: 3px;
+            background-color: #3b79ba;
+            animation: soundWave 1.2s ease-in-out infinite alternate;
+        }
+        .wave-bar:nth-child(1) { height: 10px; animation-delay: 0.1s; }
+        .wave-bar:nth-child(2) { height: 18px; animation-delay: 0.3s; }
+        .wave-bar:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+        @keyframes soundWave {
+            0% { height: 6px; }
+            100% { height: 20px; }
+        }
+        .paused .wave-bar {
+            animation-play-state: paused !important;
+            height: 6px !important;
+        }
+    </style>
+</head>
+<body class="relative bg-gradient-to-b from-[#eaf4ff] via-[#f5f9fe] to-[#e4f0fc]">
+
+    <!-- АУДИО БАСҚАРУ ЖӘНЕ ФАЙЛ ЮКТЕУ БАТЫРМАСЫ -->
+    <div id="music-control" class="fixed top-4 right-4 z-50 flex flex-col items-end space-y-1">
+        <button id="musicToggleBtn" onclick="toggleAudio()" class="glass-card px-4 py-2.5 rounded-full flex items-center space-x-2.5 shadow-md hover:shadow-lg transition-all duration-300 border border-white/80 active:scale-95 group">
+            <div id="soundWaveIcon" class="flex items-end space-x-0.5 h-5 paused">
+                <span class="wave-bar rounded-full"></span>
+                <span class="wave-bar rounded-full"></span>
+                <span class="wave-bar rounded-full"></span>
+            </div>
+            <span id="musicText" class="text-xs font-semibold text-slate-700 font-sans tracking-wide">🎵 Әуен</span>
+        </button>
+
+        <!-- Телеграмнан жүктелген MP3 файлды телефоннан таңдау батырмасы -->
+        <label for="telegramAudioInput" class="text-[10px] text-slate-500 bg-white/60 backdrop-blur px-2.5 py-1 rounded-full border border-white/80 cursor-pointer shadow-sm hover:bg-white transition-all">
+            📁 Әуен таңдау (MP3)
+        </label>
+        <input type="file" id="telegramAudioInput" accept="audio/*" class="hidden" onchange="uploadCustomAudio(event)">
+
+        <!-- MP3 Audio Element -->
+        <audio id="bgAudio" loop preload="auto">
+            <!-- Аудио файлдың жергілікті немесе сервердегі сілтемесі -->
+            <source id="audioSource" src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=gentle-lullaby-piano-113580.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- PAGE 1: МҰҚАБА (КҮТҮ ЭКРАНЫ) -->
+    <section id="page-cover" class="fixed inset-0 w-full h-full z-40 flex flex-col justify-between items-center text-center p-6 bg-gradient-to-b from-[#d9ebfc] via-[#f0f6ff] to-[#e6f1fd] overflow-hidden select-none">
+        
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <!-- Ұшақ Анимациясы -->
+            <div id="coverAirplane" class="absolute top-12 left-0 animate-cover-fly z-10 w-36 md:w-52">
+                <svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-lg">
+                    <path d="M20 60 Q 90 35 190 52 C 215 56 225 65 200 72 Q 100 78 20 60 Z" fill="#ffffff" stroke="#a3c7eb" stroke-width="2"/>
+                    <path d="M190 52 L215 32 L210 55 Z" fill="#3b79ba"/>
+                    <path d="M95 56 L145 18 L168 22 L112 59 Z" fill="#cbe3ff" stroke="#3b79ba" stroke-width="1.5"/>
+                    <path d="M90 62 L132 95 L150 92 L105 64 Z" fill="#a3c7eb"/>
+                    <ellipse cx="218" cy="64" rx="3" ry="18" fill="#e8cb7e"/>
+                    <circle cx="130" cy="48" r="7" fill="#ffffff"/>
+                </svg>
+            </div>
+
+            <!-- Бұлттар -->
+            <div class="absolute -top-10 -left-16 w-80 h-44 bg-white/80 rounded-full blur-xl animate-cloud-slow"></div>
+            <div class="absolute top-1/4 -right-20 w-96 h-52 bg-white/70 rounded-full blur-2xl animate-cloud-slow" style="animation-delay: -6s;"></div>
+            <div class="absolute bottom-16 -left-10 w-72 h-36 bg-skyLight/90 rounded-full blur-lg"></div>
+
+            <div class="absolute top-1/5 left-1/5 text-amber-300 text-sm animate-particle">✦</div>
+            <div class="absolute top-1/3 right-1/4 text-sky-400 text-base animate-particle" style="animation-delay: 1s;">✨</div>
+            <div class="absolute top-2/3 left-1/4 text-amber-200 text-lg animate-particle" style="animation-delay: 1.8s;">⭐</div>
+        </div>
+
+        <div class="pt-8 z-20">
+            <span class="px-4 py-1.5 rounded-full bg-white/60 border border-white/80 text-slate-500 text-[11px] font-semibold tracking-widest uppercase shadow-sm">
+                ✈️ САПАРЫҢ АҚ БОЛСЫН
+            </span>
+        </div>
+
+        <div class="z-20 my-auto py-4 max-w-sm">
+            <h2 class="font-sans text-xs tracking-[0.3em] font-medium text-slate-500 uppercase mb-3">
+                БӨБЕГІМІЗДІҢ ТОЙЫ
+            </h2>
+
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-slate-800 tracking-wider my-2 drop-shadow-sm">
+                САРТАЙ
+            </h1>
+
+            <div class="w-16 h-0.5 mx-auto my-3 bg-gradient-to-r from-transparent via-champagne to-transparent"></div>
+
+            <div class="font-serif font-bold text-6xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-b from-accentBlue via-sky-500 to-deepSky my-1">
+                1 ЖАС
+            </div>
+
+            <div class="font-serif italic text-2xl md:text-3xl text-slate-700 tracking-wide mt-1 mb-6">
+                ТҰСАУКЕСЕР
+            </div>
+
+            <p class="font-script text-2xl md:text-3xl text-slate-600 leading-relaxed max-w-xs mx-auto">
+                «Алғашқы қадамы — <br>ақ жолының бастауы болсын!»
+            </p>
+        </div>
+
+        <div class="pb-10 z-20 w-full max-w-xs">
+            <button onclick="openInvitation()" class="w-full py-4 px-8 rounded-full bg-gradient-to-r from-accentBlue via-sky-500 to-deepSky text-white font-semibold text-base shadow-xl hover:shadow-2xl active:scale-95 transition-all duration-300 flex items-center justify-center space-x-3 border border-white/40 group">
+                <span class="tracking-wider">ШАҚЫРТУДЫ АШУ</span>
+                <span class="text-xl group-hover:translate-x-1.5 transition-transform">✈️</span>
+            </button>
+            <p class="text-[11px] text-slate-400 mt-3 animate-pulse">Арнайы цифрлық шақыру</p>
+        </div>
+    </section>
+
+    <div id="transition-overlay" class="fixed inset-0 z-30 pointer-events-none bg-gradient-to-b from-white via-skyLight to-white opacity-0 transition-opacity duration-700"></div>
+
+    <!-- PAGE 2: НЕГІЗГІ ШАҚЫРУ БӨЛІМІ -->
+    <main id="page-main" class="relative z-10 min-h-screen w-full max-w-xl mx-auto pb-16 px-4">
+        
+        <div class="pt-10 pb-6 text-center relative overflow-hidden">
+            <div class="animate-airplane-float inline-block">
+                <div class="text-4xl md:text-5xl drop-shadow-md">✈️</div>
+            </div>
+            <div class="text-xs text-accentBlue font-medium tracking-widest uppercase mt-2">
+                САРТАЙДЫҢ АЛҒАШҚЫ САПАРЫ
+            </div>
+        </div>
+
+        <!-- 1. ШАҚЫРУ МӘТІНІ -->
+        <section class="mb-10">
+            <div class="glass-card rounded-3xl p-7 md:p-10 text-center relative overflow-hidden">
+                <div class="absolute -top-8 -right-8 text-white/90 text-7xl pointer-events-none">☁️</div>
+
+                <span class="font-serif italic text-accentBlue text-lg">Құрметті</span>
+                <h3 class="font-serif text-2xl md:text-3xl font-bold text-slate-800 mb-6 tracking-wide">
+                    АҒАЙЫН-ТУЫС!
+                </h3>
+
+                <div class="bg-white/50 border border-white/80 rounded-2xl p-4 mb-6 space-y-1.5 text-xs md:text-sm font-semibold text-slate-600 tracking-wider uppercase leading-relaxed">
+                    <p>БАУЫРЛАР, ҚҰДА-ЖЕКЖАТ,</p>
+                    <p>НАҒАШЫ-ЖИЕН, ҚҰРБЫ-ҚҰРДАС,</p>
+                    <p>ӘПКЕ-ЖЕЗДЕЛЕР, БӨЛЕЛЕР,</p>
+                    <p class="text-accentBlue">ДОС-ЖАРАНДАР!</p>
+                </div>
+
+                <p class="text-slate-700 text-sm md:text-base leading-relaxed font-normal">
+                    Сіздерді <span class="font-serif font-bold text-slate-900 text-lg border-b-2 border-babyBlue px-1">САРТАЙ</span> ұлымыздың <br>
+                    <span class="font-bold text-accentBlue">1 жасқа</span> толуына арналған <br>
+                    <span class="font-serif font-bold text-slate-900 text-lg">ТҰСАУКЕСЕР</span> тойымызға ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+                </p>
+
+                <div class="mt-6 flex justify-center items-center space-x-2 text-sky-300">
+                    <span>✦</span>
+                    <span class="w-12 h-px bg-sky-200"></span>
+                    <span>✦</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 1 ЖАС БӨЛІМІ -->
+        <section class="mb-10 text-center">
+            <div class="relative py-4">
+                <div class="relative inline-block my-2">
+                    <span class="font-serif text-[150px] md:text-[180px] font-bold leading-none text-transparent bg-clip-text bg-gradient-to-b from-sky-300 via-white to-sky-200 drop-shadow-xl select-none">
+                        1
+                    </span>
+                    
+                    <div class="absolute -top-2 -left-6 text-3xl animate-airplane-float">☁️</div>
+                    <div class="absolute top-8 -right-8 text-3xl animate-airplane-float" style="animation-delay: 1.5s;">🎈</div>
+                    <div class="absolute bottom-6 -left-8 text-2xl animate-particle">⭐</div>
+                    <div class="absolute top-1/2 -right-6 text-xl text-amber-300 animate-particle" style="animation-delay: 1s;">✨</div>
+                    <div class="absolute bottom-2 right-2 text-2xl transform -rotate-12">✈️</div>
+                </div>
+
+                <h3 class="font-serif font-bold text-2xl md:text-3xl tracking-widest text-slate-800 uppercase mb-3">
+                    БІР ЖАС — БІР БЕЛЕС
+                </h3>
+
+                <p class="text-slate-600 font-light text-sm md:text-base max-w-xs mx-auto leading-relaxed mb-4">
+                    Бір жасы — алғашқы белесі,<br>
+                    алғашқы қадамы — өмір жолының бастауы.
+                </p>
+
+                <div class="glass-card-gold rounded-2xl p-4 max-w-xs mx-auto border border-champagne/40">
+                    <p class="font-serif italic text-accentBlue text-base md:text-lg leading-snug">
+                        «Қадамы нық, жолы ашық,<br>өмірі бақытқа толы болсын!»
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ТҰСАУКЕСЕР БӨЛІМІ -->
+        <section class="mb-10">
+            <div class="glass-card-gold rounded-3xl p-7 md:p-9 text-center relative overflow-hidden kazakh-ornament-bg border border-champagne/50">
+                <div class="inline-block px-3.5 py-1 rounded-full bg-white/90 text-goldSubtle font-bold text-[10px] tracking-widest uppercase mb-4 border border-champagne/30">
+                    ҚАЗАҚИ ДДӘСТҮР
+                </div>
+
+                <h3 class="font-serif text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+                    ТҰСАУКЕСЕР
+                </h3>
+
+                <p class="text-slate-700 text-sm md:text-base leading-relaxed max-w-xs mx-auto font-normal">
+                    Сартайдың алғашқы қадамына ақ жол тілеп, қуанышымызды бірге бөлісіңіздер!
+                </p>
+
+                <div class="mt-6 text-3xl animate-bounce">👣</div>
+            </div>
+        </section>
+
+        <!-- 4. ТОЙ КҮНІ ЖӘНЕ ТАЙМЕР -->
+        <section class="mb-10 text-center">
+            <div class="glass-card rounded-3xl p-7 md:p-9 relative shadow-lg">
+                <span class="text-[11px] font-bold text-slate-400 tracking-widest uppercase">ТОЙ КҮНІ</span>
+
+                <div class="font-serif text-3xl md:text-4xl font-bold text-slate-800 my-2">
+                    20 ҚЫРКҮЙЕК 2026
+                </div>
+
+                <div class="text-accentBlue font-bold text-xl mb-6">
+                    Сағат: 17:00
+                </div>
+
+                <div class="w-full h-px bg-slate-200/80 my-4"></div>
+
+                <h4 class="font-serif text-slate-700 font-bold tracking-wider text-xs uppercase mb-5">
+                    ТОЙҒА ДЕЙІН ҚАЛДЫ:
+                </h4>
+
+                <div id="countdown" class="grid grid-cols-4 gap-2">
+                    <div class="flex flex-col p-2.5 rounded-2xl bg-white/80 border border-white shadow-sm">
+                        <span id="days" class="font-serif text-2xl md:text-3xl font-bold text-slate-800">00</span>
+                        <span class="text-[10px] text-slate-500 uppercase mt-0.5">Күн</span>
+                    </div>
+                    <div class="flex flex-col p-2.5 rounded-2xl bg-white/80 border border-white shadow-sm">
+                        <span id="hours" class="font-serif text-2xl md:text-3xl font-bold text-slate-800">00</span>
+                        <span class="text-[10px] text-slate-500 uppercase mt-0.5">Сағат</span>
+                    </div>
+                    <div class="flex flex-col p-2.5 rounded-2xl bg-white/80 border border-white shadow-sm">
+                        <span id="minutes" class="font-serif text-2xl md:text-3xl font-bold text-slate-800">00</span>
+                        <span class="text-[10px] text-slate-500 uppercase mt-0.5">Минут</span>
+                    </div>
+                    <div class="flex flex-col p-2.5 rounded-2xl bg-white/80 border border-white shadow-sm">
+                        <span id="seconds" class="font-serif text-2xl md:text-3xl font-bold text-accentBlue">00</span>
+                        <span class="text-[10px] text-slate-500 uppercase mt-0.5">Секунд</span>
+                    </div>
+                </div>
+
+                <div id="eventTodayMsg" class="hidden text-2xl font-serif font-bold text-accentBlue py-3">
+                    БҮГІН — ТОЙ КҮНІ! 🎉
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. МЕКЕН-ЖАЙ -->
+        <section class="mb-10 text-center">
+            <div class="glass-card rounded-3xl p-7 md:p-9 relative">
+                <div class="w-11 h-11 rounded-full bg-babyBlue/50 text-accentBlue flex items-center justify-center mx-auto mb-3 text-lg">
+                    📍
+                </div>
+
+                <span class="text-[11px] font-bold text-slate-400 tracking-widest uppercase">ТОЙ ДАСТАРХАНЫМЫЗ</span>
+
+                <h3 class="font-serif text-2xl md:text-3xl font-bold text-slate-800 my-2">
+                    «АҚНИЕТ» ТОЙХАНАСЫ
+                </h3>
+
+                <p class="text-slate-600 text-sm md:text-base mb-6 font-normal">
+                    Талғар қаласы, Қунаева көшесі, 130А
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="https://2gis.kz/search/%D0%A2%D0%B0%D0%BB%D0%B3%D0%B0%D1%80%20%D0%9A%D1%83%D0%BD%D0%B0%D0%B5%D0%B2%D0%B0%20130%D0%90" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs tracking-wider uppercase shadow-md transition-all flex items-center justify-center space-x-2">
+                        <i class="fas fa-location-arrow"></i>
+                        <span>📍 МЕКЕН-ЖАЙДЫ АШУ (2GIS)</span>
+                    </a>
+                    <a href="https://maps.google.com/?q=Talgar+Kunaev+130A" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full bg-sky-500 hover:bg-sky-600 text-white font-semibold text-xs tracking-wider uppercase shadow-md transition-all flex items-center justify-center space-x-2">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>GOOGLE MAPS</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ТОЙ ИЕЛЕРІ -->
+        <section class="mb-10 text-center">
+            <h3 class="font-serif text-2xl font-bold text-slate-800 mb-6 tracking-wide uppercase">
+                ТОЙ ИЕЛЕРІ
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="glass-card rounded-2xl p-5 border border-white/80 relative overflow-hidden">
+                    <div class="text-2xl mb-1">☁️</div>
+                    <span class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Атасы мен апасы</span>
+                    <h4 class="font-serif text-xl font-bold text-slate-800 mt-1">
+                        АЛМАСБЕК & АЙГҮЛ
+                    </h4>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 border border-white/80 relative overflow-hidden">
+                    <div class="text-2xl mb-1">✈️</div>
+                    <span class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Әкесі мен анасы</span>
+                    <h4 class="font-serif text-xl font-bold text-slate-800 mt-1">
+                        АСҚАР & АЙДАНА
+                    </h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ҚОРЫТЫНДЫ -->
+        <section class="text-center pt-6 pb-12 overflow-hidden">
+            <div class="text-4xl mb-3 animate-airplane-float">✈️</div>
+
+            <p class="font-script text-2xl text-slate-600 mb-4">
+                «Әр баланың алғашқы қадамы — <br>ата-ана үшін үлкен қуаныш…»
+            </p>
+
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-slate-800 tracking-wide my-4 leading-tight">
+                САРТАЙДЫҢ <br>
+                <span class="text-accentBlue">АЛҒАШҚЫ ҚАДАМЫНА</span> <br>
+                БІРГЕ КУӘ БОЛАЙЫҚ! ✈️
+            </h2>
+
+            <p class="font-serif italic text-lg text-slate-700 my-6">
+                Сіздерді асыға күтеміз!
+            </p>
+
+            <div class="inline-block glass-card px-6 py-3 rounded-full border border-champagne/40 shadow-sm">
+                <p class="font-bold text-slate-800 text-xs md:text-sm">
+                    20.09.2026 | 17:00
+                </p>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                    «Ақниет» тойханасы
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function openInvitation() {
+            const body = document.body;
+            const overlay = document.getElementById('transition-overlay');
+            const coverAirplane = document.getElementById('coverAirplane');
+
+            coverAirplane.style.animation = 'transitionTakeoff 1s ease-in forward';
+            overlay.style.opacity = '0.8';
+
+            setTimeout(() => {
+                body.classList.add('unlocked');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                
+                setTimeout(() => {
+                    overlay.style.opacity = '0';
+                }, 400);
+
+                playAudio();
+            }, 700);
+        }
+
+        // Таймер (20 қыркүйек 2026, 17:00)
+        const targetDate = new Date("2026-09-20T17:00:00+05:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById("countdown").classList.add("hidden");
+                document.getElementById("eventTodayMsg").classList.remove("hidden");
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? '0' + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Аудио басқару
+        const audio = document.getElementById('bgAudio');
+        const waveIcon = document.getElementById('soundWaveIcon');
+        const musicText = document.getElementById('musicText');
+        let isPlaying = false;
+
+        function playAudio() {
+            audio.play().then(() => {
+                isPlaying = true;
+                waveIcon.classList.remove('paused');
+                musicText.innerText = '⏸ Тоқтату';
+            }).catch(err => {
+                console.log("Autoplay blocked", err);
+            });
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                waveIcon.classList.add('paused');
+                musicText.innerText = '🎵 Әуен';
+            } else {
+                playAudio();
+            }
+        }
+
+        // Телеграмнан жүктелген файлды ойнату функциясы
+        function uploadCustomAudio(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const objectUrl = URL.createObjectURL(file);
+                audio.src = objectUrl;
+                isPlaying = false;
+                playAudio();
+            }
+        }
+    </script>
+</body>
+</html>
